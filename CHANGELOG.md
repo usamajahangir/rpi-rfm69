@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1
+- Replaced RPi.GPIO dependency with rpi-lgpio for Raspberry Pi OS Bookworm/Trixie and Pi 5 compatibility
+- Added automatic old-style revision code workaround for Pi 1 / early Pi 2 boards
+- Forked from [jgillula/rpi-rfm69](https://github.com/jgillula/rpi-rfm69)
+
 ## 0.7.0
 - RFM69HW and HCW specific functions and power level setting added by @Makodan
 
