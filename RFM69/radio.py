@@ -1,8 +1,31 @@
+import os
+import re
 import time
 import logging
 import threading
 import warnings
 import struct
+
+# ────────────────────────────────────────────────────────────────
+# Workaround for rpi-lgpio on old Pi models (Pi 1 / early Pi 2)
+# with old-style revision codes (4 hex digits in /proc/cpuinfo).
+# We fake a new-style code only when needed; no effect on Pi 3/4/5.
+# ────────────────────────────────────────────────────────────────
+def _apply_old_revision_workaround():
+    if 'RPI_LGPIO_REVISION' in os.environ:
+        return 
+    try:
+        with open('/proc/cpuinfo', 'r') as f:
+            cpuinfo = f.read()
+        revision_match = re.search(r'Revision\s*:\s*([0-9a-fA-F]+)', cpuinfo)
+        if revision_match:
+            rev = revision_match.group(1).strip().lower()
+            if len(rev) <= 4 and all(c in '0123456789abcdef' for c in rev):
+                os.environ['RPI_LGPIO_REVISION'] = '900032'
+    except Exception:
+        pass 
+
+_apply_old_revision_workaround()
 
 import spidev
 import RPi.GPIO as GPIO # pylint: disable=consider-using-from-import

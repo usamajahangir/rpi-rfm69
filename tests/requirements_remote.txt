@@ -1,4 +1,4 @@
 pytest
 coveralls
-RPi.GPIO
+rpi-lgpio
 spidev
